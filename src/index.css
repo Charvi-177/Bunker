@@ -6,66 +6,66 @@
 
 @layer base {
   :root {
-    /* Primary Earthy Green Palette */
-    --background: 45 15% 97%;
+    /* Primary Color Palette - User Specified */
+    --background: 151 100% 97%; /* #F2FFF9 */
     --foreground: 140 15% 15%;
     
     /* Bunker Brand Colors */
-    --primary: 130 35% 45%;
-    --primary-light: 130 40% 55%;
-    --primary-dark: 130 30% 35%;
-    --primary-glow: 130 45% 65%;
+    --primary: 123 50% 33%; /* #2E7D32 */
+    --primary-light: 123 40% 45%;
+    --primary-dark: 123 60% 25%;
+    --primary-glow: 123 35% 65%;
     
     /* Earth Tones */
-    --sage: 110 20% 70%;
-    --sage-light: 110 25% 80%;
-    --sage-dark: 110 18% 60%;
+    --sage: 123 35% 70%; /* #A5D6A7 accent color */
+    --sage-light: 123 40% 80%;
+    --sage-dark: 123 30% 60%;
     
-    --moss: 120 30% 40%;
-    --moss-light: 120 35% 50%;
+    --moss: 123 45% 50%;
+    --moss-light: 123 50% 60%;
     
     --clay: 25 25% 75%;
     --clay-dark: 25 20% 65%;
     
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(130, 35%, 45%), hsl(130, 45%, 65%));
-    --gradient-sage: linear-gradient(180deg, hsl(110, 25%, 80%), hsl(110, 20%, 70%));
-    --gradient-hero: linear-gradient(135deg, hsl(130, 40%, 55%) 0%, hsl(120, 35%, 50%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(123, 50%, 33%), hsl(123, 35%, 65%));
+    --gradient-sage: linear-gradient(180deg, hsl(123, 40%, 80%), hsl(123, 35%, 70%));
+    --gradient-hero: linear-gradient(135deg, hsl(123, 45%, 45%) 0%, hsl(123, 40%, 55%) 100%);
     
     /* Shadows */
-    --shadow-soft: 0 4px 20px hsl(130, 20%, 60% / 0.15);
-    --shadow-card: 0 8px 30px hsl(130, 25%, 50% / 0.12);
-    --shadow-floating: 0 12px 40px hsl(130, 30%, 40% / 0.18);
+    --shadow-soft: 0 4px 20px hsl(123, 20%, 60% / 0.15);
+    --shadow-card: 0 8px 30px hsl(123, 25%, 50% / 0.12);
+    --shadow-floating: 0 12px 40px hsl(123, 30%, 40% / 0.18);
     
     /* Animations */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     /* Updated semantic tokens for Bunker */
-    --card: 45 20% 98%;
+    --card: 151 100% 98%;
     --card-foreground: 140 15% 15%;
 
-    --popover: 45 20% 98%;
+    --popover: 151 100% 98%;
     --popover-foreground: 140 15% 15%;
 
-    --primary: 130 35% 45%;
-    --primary-foreground: 45 20% 98%;
+    --primary: 123 50% 33%;
+    --primary-foreground: 151 100% 98%;
 
-    --secondary: 110 25% 80%;
+    --secondary: 123 35% 70%;
     --secondary-foreground: 140 15% 15%;
 
-    --muted: 110 20% 70%;
+    --muted: 123 20% 70%;
     --muted-foreground: 140 10% 40%;
 
-    --accent: 120 30% 40%;
-    --accent-foreground: 45 20% 98%;
+    --accent: 123 35% 70%;
+    --accent-foreground: 151 100% 98%;
 
     --destructive: 0 65% 55%;
     --destructive-foreground: 45 20% 98%;
 
-    --border: 110 15% 85%;
-    --input: 110 15% 90%;
-    --ring: 130 35% 45%;
+    --border: 123 15% 85%;
+    --input: 123 15% 90%;
+    --ring: 123 50% 33%;
 
     --radius: 0.5rem;
 

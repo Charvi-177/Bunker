@@ -19,9 +19,9 @@ const Header = () => {
           {/* Logo */}
           <div className="flex items-center space-x-2">
             <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-card">
-              <span className="text-primary-foreground font-bold text-lg">B</span>
+              <span className="text-primary-foreground font-medium text-lg">B</span>
             </div>
-            <h1 className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+            <h1 className="text-2xl font-medium bg-gradient-primary bg-clip-text text-transparent">
               Bunker
             </h1>
           </div>
@@ -34,7 +34,7 @@ const Header = () => {
             <Button 
               variant="ghost" 
               className="hover:bg-sage-light/50 transition-smooth"
-              onClick={() => setIsHostSignupOpen(true)}
+              onClick={() => window.location.href = '/become-host'}
             >
               Become a Host
             </Button>
