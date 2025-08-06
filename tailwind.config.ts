@@ -24,6 +24,22 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
+				
+				/* Bunker Brand Colors */
+				'bunker-primary': 'hsl(var(--primary))',
+				'bunker-primary-light': 'hsl(var(--primary-light))',
+				'bunker-primary-dark': 'hsl(var(--primary-dark))',
+				'bunker-primary-glow': 'hsl(var(--primary-glow))',
+				
+				/* Earth Tones */
+				sage: 'hsl(var(--sage))',
+				'sage-light': 'hsl(var(--sage-light))',
+				'sage-dark': 'hsl(var(--sage-dark))',
+				moss: 'hsl(var(--moss))',
+				'moss-light': 'hsl(var(--moss-light))',
+				clay: 'hsl(var(--clay))',
+				'clay-dark': 'hsl(var(--clay-dark))',
+				
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'
@@ -66,7 +82,24 @@ export default {
 			borderRadius: {
 				lg: 'var(--radius)',
 				md: 'calc(var(--radius) - 2px)',
-				sm: 'calc(var(--radius) - 4px)'
+				sm: 'calc(var(--radius) - 4px)',
+				'xl': '1rem',
+				'2xl': '1.5rem',
+				'3xl': '2rem'
+			},
+			backgroundImage: {
+				'gradient-primary': 'var(--gradient-primary)',
+				'gradient-sage': 'var(--gradient-sage)',
+				'gradient-hero': 'var(--gradient-hero)',
+			},
+			boxShadow: {
+				'soft': 'var(--shadow-soft)',
+				'card': 'var(--shadow-card)',
+				'floating': 'var(--shadow-floating)',
+			},
+			transitionTimingFunction: {
+				'smooth': 'cubic-bezier(0.4, 0, 0.2, 1)',
+				'bounce': 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
 			},
 			keyframes: {
 				'accordion-down': {
