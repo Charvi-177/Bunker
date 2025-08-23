@@ -6,6 +6,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import BecomeHost from "./pages/BecomeHost";
 import NotFound from "./pages/NotFound";
+import SignUp from "./pages/signup";
+import SignIn from "./pages/signin";
+import HostelDetail from "./pages/hosteldetail";
 
 const queryClient = new QueryClient();
 
@@ -18,7 +21,10 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/become-host" element={<BecomeHost />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/hostel/:id" element={<HostelDetail />} />
+          {/* keep NotFound last so it doesn't block valid routes */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

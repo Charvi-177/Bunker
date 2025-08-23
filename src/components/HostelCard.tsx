@@ -3,6 +3,7 @@ import { Heart, Star, MapPin, Wifi, UtensilsCrossed, Dumbbell, BookOpen, Shirt }
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { Link } from "react-router-dom";
 
 interface HostelCardProps {
   hostel: {
@@ -104,12 +105,17 @@ const HostelCard: React.FC<HostelCardProps> = ({ hostel }) => {
             )}
           </div>
 
-          {/* Book Button */}
+          {/* Book Button 
           <Button 
             className="w-full bg-gradient-primary hover:shadow-card transition-all duration-300"
           >
             Book Now
+          </Button>*/}
+          <Link to={`/hostel/${hostel.id}`} className="w-full block mt-3">
+          <Button className="w-full bg-gradient-primary hover:shadow-card transition-all duration-300">
+            Book Now
           </Button>
+        </Link>
         </CardContent>
       </div>
     </Card>

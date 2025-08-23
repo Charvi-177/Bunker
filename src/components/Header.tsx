@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 import { Search, Heart, Bell, User, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import AuthModal from './AuthModal';
-import HostSignupFlow from './HostSignupFlow';
+import { useNavigate } from 'react-router-dom';
+//import HostSignupFlow from './HostSignupFlow';
+
+
+  
 
 const Header = () => {
+  const navigate = useNavigate();
   const [isSearchExpanded, setIsSearchExpanded] = useState(false);
   const [authModal, setAuthModal] = useState<{ isOpen: boolean; mode: 'signin' | 'signup' }>({
     isOpen: false,
@@ -94,16 +98,30 @@ const Header = () => {
             </Button>
 
             <div className="flex items-center space-x-2">
-              <Button 
+              {/*<Button 
                 variant="ghost" 
                 className="hover:bg-sage-light/50 transition-smooth"
                 onClick={() => setAuthModal({ isOpen: true, mode: 'signin' })}
               >
                 Sign In
-              </Button>
+              </Button>*/}
               <Button 
+                variant="ghost" 
+                className="hover:bg-sage-light/50 transition-smooth"
+                onClick={() => navigate('/signin')}
+              >
+                Sign In
+              </Button>
+
+              {/*<Button 
                 className="bg-gradient-primary hover:shadow-floating transition-all duration-300"
                 onClick={() => setAuthModal({ isOpen: true, mode: 'signup' })}
+              >
+                Sign Up
+              </Button>*/}
+              <Button 
+                className="bg-gradient-primary hover:shadow-floating transition-all duration-300"
+                onClick={() => navigate('/signup')}
               >
                 Sign Up
               </Button>
@@ -121,19 +139,19 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Auth Modal */}
+      {/* Auth Modal 
       <AuthModal
         isOpen={authModal.isOpen}
         onClose={() => setAuthModal({ ...authModal, isOpen: false })}
         mode={authModal.mode}
         onModeChange={(mode) => setAuthModal({ ...authModal, mode })}
-      />
+      />*/}
 
-      {/* Host Signup Flow */}
+      {/* Host Signup Flow 
       <HostSignupFlow
         isOpen={isHostSignupOpen}
         onClose={() => setIsHostSignupOpen(false)}
-      />
+      />*/}
     </header>
   );
 };
