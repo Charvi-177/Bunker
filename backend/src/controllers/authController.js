@@ -11,7 +11,7 @@ export const register = async (req, res) => {
   console.log("Request body:", req.body);
 
   try {
-    const { username, email, password, confirmpassword } = req.body;
+    const { username, email, password, confirmpassword, phone, role } = req.body;
 
     if (!username || !email || !password || !confirmpassword) {
       return res.status(400).json({ message: "Missing fields" });
@@ -25,7 +25,7 @@ export const register = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const newUser = new User({ username, email, password: hashedPassword });
+    const newUser = new User({ username, email, password: hashedPassword, phone, role: role === 'host' ? 'host' : 'user' });
 
     await newUser.save();
     res.status(201).json({ message: "User registered successfully" });
@@ -51,7 +51,7 @@ export const login = async (req, res) => {
 
     // Generate token
     const token = jwt.sign(
-      { id: user._id, email: user.email },
+      { id: user._id, email: user.email, username: user.username, role: user.role || 'user' },
       process.env.JWT_SECRET,
       { expiresIn: "1d" }
     );

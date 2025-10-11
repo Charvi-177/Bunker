@@ -9,6 +9,10 @@ const hostelSchema = new mongoose.Schema({
   amenities: { type: [String], default: [] },
   availableBeds: { type: Number, default: 0 },
   description: { type: String, default: '' },
+  photos: { type: [String], default: [] },
+  mapsLink: { type: String },
+  lat: { type: Number },
+  lng: { type: Number },
   // Encrypted owner/contact fields (AES-GCM base64)
   ownerNameEnc: { type: String },
   ownerEmailEnc: { type: String },
