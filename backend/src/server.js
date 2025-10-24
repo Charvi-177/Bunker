@@ -9,6 +9,7 @@ import rateLimit from "express-rate-limit";
 import authRoutes from "./routes/authRoutes.js";
 import hostelRoutes from "./routes/hostelRoutes.js";
 import recommendationRoutes from "./routes/recommendationRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
 
 dotenv.config();
 
@@ -44,6 +45,7 @@ app.use("/uploads", express.static(path.join(__dirname, "../uploads")));
 app.use("/api/auth", authRoutes);
 app.use("/api/hostels", hostelRoutes);
 app.use("/api/recommendations", recommendationRoutes);
+app.use("/api/payments", paymentRoutes);
 
 // MongoDB connection
 const PORT = process.env.PORT || 5000;

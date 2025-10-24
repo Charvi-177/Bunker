@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getHostel, postVisit, getReviews as apiGetReviews, addReview as apiAddReview } from '@/lib/api';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
@@ -11,6 +11,7 @@ import RouteMapLeaflet from '@/components/RouteMapLeaflet';
 
 const HostelDetail = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [visit, setVisit] = useState({ name: '', email: '', date: '', message: '' });
   const [review, setReview] = useState({ name: '', email: '', rating: 5, comment: '' });
 
@@ -169,6 +170,7 @@ const HostelDetail = () => {
                   <Input placeholder="Preferred date" type="date" value={visit.date} onChange={(e) => setVisit({ ...visit, date: e.target.value })} />
                   <Textarea placeholder="Message (optional)" value={visit.message} onChange={(e) => setVisit({ ...visit, message: e.target.value })} />
                   <Button className="w-full btn-primary" onClick={submitVisit}><Send className="w-4 h-4 mr-2" />Request a visit</Button>
+                  <Button className="w-full btn-primary mt-2" onClick={() => navigate(`/book/${id}`, { state: { hostel } })}>Book & pay now</Button>
                 </div>
               </div>
 

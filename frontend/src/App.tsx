@@ -14,6 +14,7 @@ import Favorites from "./pages/Favorites";
 import Profile from "./pages/Profile";
 import HostProfile from "./pages/HostProfile";
 import EditHostel from "./pages/EditHostel";
+import Checkout from "./pages/Checkout";
 
 const queryClient = new QueryClient();
 
@@ -31,6 +32,7 @@ const App = () => (
           <Route path="/hostel/:id" element={<HostelDetail />} />
           <Route path="/hostel/:id/edit" element={<EditHostel />} />
           <Route path="/book/:id" element={<Booking />} />
+          <Route path="/checkout" element={<Checkout />} />
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/profile" element={<Profile />} />
           <Route path="/host-profile" element={<HostProfile />} />

@@ -32,6 +32,26 @@ export async function getHostels(params: Record<string, any> = {}): Promise<Host
   return res.json();
 }
 
+export async function createCheckoutSession(payload: {
+  amount: number; // in smallest currency unit (paise)
+  currency?: string; // default inr
+  quantity?: number;
+  hostelId: string;
+  customer: { name: string; email: string; phone?: string };
+}): Promise<{ id: string; url: string }> {
+  const res = await fetch(`${BASE}/payments/create-checkout-session`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    let d: any = {};
+    try { d = await res.json(); } catch {}
+    throw new Error(d.message || 'Failed to create checkout session');
+  }
+  return res.json();
+}
+
 export type HostMetricsResponse = {
   metrics: {
     hostelsCount: number;

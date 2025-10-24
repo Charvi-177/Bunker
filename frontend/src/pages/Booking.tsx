@@ -3,6 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { MapPin, Star, CreditCard, IndianRupee, CalendarDays, Users } from 'lucide-react';
+import { createCheckoutSession } from '@/lib/api';
 
 interface Hostel {
   id: string;
@@ -35,17 +36,35 @@ const Booking: React.FC = () => {
     upiId: '',
     walletProvider: 'Paytm',
   });
+  const [submitting, setSubmitting] = useState(false);
 
   const total = useMemo(() => {
     if (!hostel) return 0;
     return hostel.price; // per visit
   }, [hostel]);
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // For now, just simulate success
-    alert('Booking confirmed!');
-    navigate('/');
+    if (!hostel || !id) return;
+    try {
+      setSubmitting(true);
+      const amountPaise = Math.max(1, Math.round((hostel.price || 0) * 100));
+      const session = await createCheckoutSession({
+        amount: amountPaise,
+        currency: 'inr',
+        quantity: 1,
+        hostelId: id,
+        customer: { name: form.fullName, email: form.email, phone: form.phone },
+      });
+      if (session.url) {
+        window.location.href = session.url;
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Failed to start payment. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -216,8 +235,8 @@ const Booking: React.FC = () => {
                 )}
 
                 <form onSubmit={onSubmit} className="mt-2">
-                  <Button type="submit" className="rounded-xl bg-[hsl(var(--primary))] text-white hover:opacity-90">
-                    Pay & book visit
+                  <Button type="submit" disabled={submitting} className="rounded-xl bg-[hsl(var(--primary))] text-white hover:opacity-90 disabled:opacity-60">
+                    {submitting ? 'Redirecting…' : 'Pay & book visit'}
                   </Button>
                 </form>
               </CardContent>
